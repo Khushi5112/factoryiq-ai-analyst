@@ -13,6 +13,7 @@ Ask questions about factory data in plain English and find where time and qualit
 - **Safety:** single SELECT queries on a read-only database
 - **Insights:** short AI summary, charts and CSV download
 - **API:** FastAPI endpoint
+- - **Upload CSV:** ask questions about your own data
 
 ## How it works
 Question → Gemini writes SQL → safety check → DuckDB → insight and chart
