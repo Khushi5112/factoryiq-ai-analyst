@@ -1,4 +1,9 @@
-# 🤖 FactoryIQ: Agentic AI Analytics for Smart Manufacturing
+# 🤖 FactoryIQ: Agentic AI Analytics for Smart  Manufacturing
+
+**🔗 Live Demo:** https://factoryiq-ai-analyst-atb72n2immb2axglix885j.streamlit.app
+<img width="710" height="379" alt="image" src="https://github.com/user-attachments/assets/b01dd26e-77b8-4e40-8391-11c33567c0ff" />
+
+
 
 Ask questions about factory data in plain English and find where time and quality are being lost.
 
