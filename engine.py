@@ -3,6 +3,7 @@ from typing import TypedDict
 import duckdb
 from google import genai
 from google.genai import errors
+from langfuse import get_client, observe
 from langgraph.graph import END, START, StateGraph
 
 SCHEMA = """robots(robot_id, robot_name, line, ideal_cycle_sec)
@@ -21,14 +22,22 @@ class State(TypedDict, total=False):
     insight: str
 
 
+@observe(as_type="generation", capture_input=False, capture_output=False)
 def llm(prompt):
     client = genai.Client()
     for model in ["gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.5-flash-lite"]:
         try:
-            return client.models.generate_content(model=model, contents=prompt).text.strip()
+            reply = client.models.generate_content(model=model, contents=prompt)
         except errors.APIError as e:
             if e.code not in (429, 500, 503):
                 raise
+            continue
+        usage = reply.usage_metadata
+        get_client().update_current_generation(
+            model=model,
+            usage_details={"input": usage.prompt_token_count or 0,
+                           "output": usage.candidates_token_count or 0})
+        return reply.text.strip()
     raise RuntimeError("AI is busy or the free limit is over. Try again later.")
 
 
@@ -81,6 +90,7 @@ graph.add_edge("explain", END)
 agent = graph.compile()
 
 
+@observe(capture_output=False)
 def ask(question):
     result = agent.invoke({"question": question})
     if result.get("error"):
