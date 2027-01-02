@@ -19,7 +19,7 @@ Ask questions about factory data in plain English and find where time and qualit
 Question → Gemini writes SQL → safety check → DuckDB → insight and chart
 
 ## Tech Stack
-Python, LangGraph, Gemini, DuckDB, Streamlit, Plotly, FastAPI
+Python, LangGraph, Gemini, DuckDB, Streamlit, Plotly, FastAPI, Langfuse
 
 ## Run locally
 ```bash
