@@ -25,7 +25,7 @@ class State(TypedDict, total=False):
 @observe(as_type="generation", capture_input=False, capture_output=False)
 def llm(prompt):
     client = genai.Client()
-    for model in ["gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.5-flash-lite"]:
+       for model in ["gemini-3.5-flash-lite", "gemini-4-hydrogen", "gemini-3.8-flash"]:
         try:
             reply = client.models.generate_content(model=model, contents=prompt)
         except errors.APIError as e:
